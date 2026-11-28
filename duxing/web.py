@@ -17,7 +17,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>读行 · 阅读助手</title>
+<title>读行 · 这句话出自哪一章</title>
 <style>
   :root{--bg:#f6f7f4;--card:#fff;--ink:#20241f;--muted:#6b7280;--green:#3f6b4f;
         --green-soft:#e3efe6;--line:#e4e6e1;--radius:14px;}
@@ -52,14 +52,68 @@ PAGE = """<!doctype html>
   .spin{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;
         border-radius:50%;animation:sp .7s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
+
+.prod{display:block;font-size:11px;line-height:1.4;letter-spacing:.18em;font-weight:650;margin-bottom:8px;opacity:.72}
+.lede{max-width:62ch;line-height:1.75}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0 0 20px;border:1px solid var(--line);background:var(--line)}
+.route span{padding:11px 13px;background:var(--card);font-size:12px;line-height:1.5}
+.route b{display:block;font-size:10px;letter-spacing:.1em;margin-bottom:3px;opacity:.66}
+button{min-height:46px}
+input,select{min-height:44px}
+@media(max-width:680px){
+  .wrap{padding:20px 16px 56px}
+  .route{grid-template-columns:1fr}
+  header h1{font-size:30px!important}
+  .row>div{min-width:100%!important}
+  button{width:100%}
+}
+
+body{background:#f6f3ec;color:#30251f;font-family:"Songti SC","SimSun",Georgia,serif}
+.wrap{max-width:940px}
+header{padding:8px 0 22px;border-bottom:1px solid #b9aa96;margin-bottom:22px}
+header h1{font-size:36px;line-height:1.3;letter-spacing:-.01em}
+header p{color:#71645a;font-size:14px;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.card{background:#fffdf8;border:1px solid #d9cfc0;border-left:5px solid #7d2f3c;border-radius:0;box-shadow:none}
+button{background:#7d2f3c;border-radius:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.06em}
+button:hover{background:#672631}
+textarea,input,select{background:#fffdf8;border-color:#d3c6b4;border-radius:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+textarea:focus,input:focus,select:focus{border-color:#7d2f3c;box-shadow:0 0 0 2px #e7d9db}
+.item{border-left:2px solid #7d2f3c;line-height:1.85}
+h3{color:#7d2f3c;letter-spacing:.08em}
+
+
+/* palette-normalized */
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#30251f;--text:#30251f;--dim:#71645a;--line:#d9cfc0;--accent:#7d2f3c}
+
+/* polish-batch1 */
+button.ghost,button.secondary{background:transparent!important;color:#7d2f3c!important;border:1px solid #d9cfc0!important}
+
+/* mobile-32 */
+
+@media(max-width:760px){
+  main{grid-template-columns:1fr!important}
+  aside{border-right:0!important;border-bottom:1px solid #d9cfc0;width:auto!important}
+  section{padding:16px!important}
+  .row{flex-wrap:wrap!important}
+  .row>div{min-width:100%!important}
+  h1{font-size:30px!important}
+  .route{grid-template-columns:1fr!important}
+  button{min-height:48px}
+  pre{overflow-x:auto}
+}
+
+/* mobile-height */
+@media(max-width:760px){main{min-height:auto!important}aside{min-height:0!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>读行 · 阅读助手<span class="badge" id="status">…</span></h1>
-    <p>贴一段正文进去,提炼核心观点、生成大纲,再就它提问——每条观点都附原文。</p>
+    <h1><span class="prod">读行</span>这句话，出自哪一章 <span class="badge" id="status">…</span></h1>
+    <p class="lede">给读完要写文章或备课的人：每条结论都能跳回导入的章节和段落，挑出支持或反对的原句，带走带出处的笔记。</p>
   </header>
+  <div class="route" aria-label="任务步骤"><span><b>01</b>导入章节</span><span><b>02</b>圈出证据句</span><span><b>03</b>导出带出处笔记</span></div>
+
 
   <div class="tabs">
     <div class="tab active" data-tab="add">导入</div>
